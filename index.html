@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InspSite — Dark Orange Layout</title>
+  <style>
+    /* Paleta: negro profundo, gris, naranja (#ffa31a), blanco */
+    :root{
+      --bg:#0f0f0f;
+      --panel:#141414;
+      --muted:#8a8a8a;
+      --accent:#ffa31a;
+      --white:#ffffff;
+      --radius:8px;
+      --gap:16px;
+      --maxw:1100px;
+      --card-h:160px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#0b0b0b);color:var(--white);}
+    .container{max-width:var(--maxw);margin:28px auto;padding:0 20px}
+    header{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand .logo-box{background:var(--accent);padding:8px 12px;border-radius:6px;font-weight:700;color:#111}
+    .brand .title{font-size:18px;font-weight:700;letter-spacing:0.3px}
+    nav{margin-left:auto;display:flex;align-items:center;gap:10px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px}
+    nav a:hover{color:var(--white);background:rgba(255,255,255,0.03)}
+    .search{display:flex;align-items:center;gap:8px;background:var(--panel);padding:8px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);}
+    .search input{background:transparent;border:0;outline:0;color:var(--white);min-width:220px}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-bottom:20px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .hero-card h2{margin:0 0 8px;font-size:20px}
+    .hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{height:var(--card-h);border-radius:8px;background:#222;display:flex;align-items:end;justify-content:space-between;padding:10px;color:var(--white);position:relative;overflow:hidden}
+    .thumb .meta{display:flex;flex-direction:column;gap:6px}
+    .thumb .meta small{color:var(--muted);font-size:12px}
+    .thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.45));}
+    .side-list{display:flex;flex-direction:column;gap:12px}
+    .side-item{background:var(--panel);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+    .card{background:var(--panel);height:220px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .card .thumb-img{height:140px;background:#222}
+    .card .info{padding:10px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:6px;background:var(--accent);color:#111;font-weight:700;text-decoration:none}
+    footer{margin:28px 0;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .hero-grid{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-box">INSP</div>
+        <div class="title">InspSite</div>
+      </div>
+      <div class="search" role="search" aria-label="Buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input placeholder="Buscar contenido" aria-label="Buscar" />
+      </div>
+      <nav>
+        <a href="#">Inicio</a>
+        <a href="#">Categorías</a>
+        <a href="#">Tendencias</a>
+        <a href="#">Mi lista</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Contenido destacado</h2>
+          <div class="hero-grid">
+            <div class="thumb"><div class="meta"><strong>Título ejemplo 1</strong><small>Duración · 5:12 · 1080p</small></div><div><span class="btn">VER</span></div></div>
+            <div class="thumb"><div class="meta"><strong>Título ejemplo 2</strong><small>Duración · 3:40 · 720p</small></div><div><span class="btn">VER</span></div></div>
+            <div class="thumb"><div class="meta"><strong>Título ejemplo 3</strong><small>Duración · 12:05 · 4K</small></div><div><span class="btn">VER</span></div></div>
+          </div>
+        </div>
+        <aside class="side-list">
+          <div class="side-item"><strong>Top del día</strong><ol style="margin:8px 0 0 18px;color:var(--muted)"><li>Video destacado A</li><li>Video destacado B</li><li>Video destacado C</li></ol></div>
+          <div class="side-item"><strong>Filtros</strong><div style="margin-top:8px;color:var(--muted);font-size:13px">Mostrar: <a style="color:var(--accent);text-decoration:none">Más recientes</a></div></div>
+        </aside>
+      </section>
+      <section>
+        <h3 style="margin:0 0 12px">Recomendados para ti</h3>
+        <div class="cards">
+          <div class="card"><div class="thumb-img"></div><div class="info"><strong>Miniatura 1</strong><div style="margin-top:8px;color:var(--muted)">Descripción corta · 2:34</div></div></div>
+          <div class="card"><div class="thumb-img"></div><div class="info"><strong>Miniatura 2</strong><div style="margin-top:8px;color:var(--muted)">Descripción corta · 9:12</div></div></div>
+          <div class="card"><div class="thumb-img"></div><div class="info"><strong>Miniatura 3</strong><div style="margin-top:8px;color:var(--muted)">Descripción corta · 4:22</div></div></div>
+          <div class="card"><div class="thumb-img"></div><div class="info"><strong>Miniatura 4</strong><div style="margin-top:8px;color:var(--muted)">Descripción corta · 11:03</div></div></div>
+        </div>
+      </section>
+    </main>
+    <footer>Diseño inspirado en una paleta oscura con acento naranja. Este proyecto evita usar marcas o logotipos registrados.</footer>
+  </div>
+  <script>
+    document.querySelector('.search input').addEventListener('keydown', e => {
+      if(e.key === 'Enter'){
+        const q = e.target.value.trim();
+        if(!q) return;
+        alert('Búsqueda: ' + q + '\n(Este demo no realiza consultas reales)');
+      }
+    });
+  </script>
+</body>
+</html>
